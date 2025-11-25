@@ -1,0 +1,23 @@
+services:
+  obfs4-bridge:
+    image: thetorproject/obfs4-bridge:latest
+    networks:
+      - obfs4_bridge_external_network
+    environment:
+      - OR_PORT=${OR_PORT}
+      - PT_PORT=${PT_PORT}
+      - EMAIL=${EMAIL}
+      - NICKNAME=${NICKNAME:-SaveActivits}
+    volumes:
+      - data:/var/lib/tor
+    ports:
+      - "${OR_PORT}:${OR_PORT}"
+      - "${PT_PORT}:${PT_PORT}"
+    restart: unless-stopped
+
+volumes:
+  data:
+    name: tor-datadir-${OR_PORT}-${PT_PORT}
+
+networks:
+  obfs4_bridge_external_network:
