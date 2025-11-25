@@ -8,6 +8,8 @@ services:
       - PT_PORT=${PT_PORT}
       - EMAIL=${EMAIL}
       - NICKNAME=${NICKNAME:-SaveActivits}
+      - Address=${PUBLIC_IPV4}
+      - IPv6Only=0
     volumes:
       - data:/var/lib/tor
     ports:
